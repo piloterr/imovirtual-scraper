@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Imovirtual Scraper API by Piloterr – scrape Imovirtual data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=imovirtual-scraper"><img src="images/banner.png" alt="Imovirtual Scraper API by Piloterr – scrape Imovirtual data as JSON" width="100%"></a>
 </p>
 
 # Imovirtual Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=imovirtual-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Imovirtual Scraper API** lets you extract public data from Imovirtual as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Imovirtual Property API** — Read one Imovirtual property, including price, location, area, rooms, description, and the agency.
-- **Imovirtual Search API** — List Imovirtual homes from a keyword or a search URL, with price, location, area, and rooms.
+- **Imovirtual Property API** — Read one Imovirtual listing by URL: price, location, area, rooms, energy certificate, photos, description and seller.
+- **Imovirtual Search API** — Search Imovirtual, Portugal, by keyword or results URL: homes with price, price per m², area, rooms, location and seller.
 
 Use it for listing monitoring, price benchmarks, stock sourcing or market analytics on second-hand and vehicle marketplaces.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Imovirtual Property API](#imovirtual-property-api) | `/v2/imovirtual/property` | 100 | Read one Imovirtual property, including price, location, area, rooms, description, and the agency. |
-| [Imovirtual Search API](#imovirtual-search-api) | `/v2/imovirtual/search` | 100 | List Imovirtual homes from a keyword or a search URL, with price, location, area, and rooms. |
+| [Imovirtual Property API](#imovirtual-property-api) | `/v2/imovirtual/property` | 100 | Read one Imovirtual listing by URL |
+| [Imovirtual Search API](#imovirtual-search-api) | `/v2/imovirtual/search` | 100 | Search Imovirtual, Portugal, by keyword or results URL |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for listing monitoring, price benchmarks, stock sourcing or market analyt
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=imovirtual-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Imovirtual Property API
 
-Read one Imovirtual property, including price, location, area, rooms, description, and the agency.
+Read one Imovirtual listing by URL: price, location, area, rooms, energy certificate, photos, description and seller.
 
 `GET | POST https://api.piloterr.com/v2/imovirtual/property` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read one Imovirtual property, including price, location, area, rooms, descriptio
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Property URL under /pt/anuncio/. |
+| `query` | string | ✅ | URL of one property ad, with /anuncio/ in its path. A search URL is rejected. |
 
 ### Python example
 
@@ -170,7 +170,7 @@ Example response from the API reference, abridged — real values depend on the 
       "value": "3"
     }
   ],
-  "updated_at": "2026-12-18",
+  "updated_at": "2026-12-22",
   "description": "Disponível para venda excelente apartamento T2 localizado no prestigiado empreendimento Antas Atrium, no Porto. Este imóvel distingue-se …",
   "seller_name": "example",
   "seller_type": "agency",
@@ -186,35 +186,35 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | string |  |
-| `url` | string |  |
-| `floor` | integer |  |
-| `image` | string |  |
-| `price` | integer |  |
-| `rooms` | integer |  |
-| `title` | string |  |
-| `estate` | string |  |
-| `images` | string[] |  |
-| `area_sqm` | integer |  |
-| `location` | string |  |
-| `bathrooms` | integer |  |
-| `posted_at` | string |  |
-| `reference` | string |  |
-| `attributes[]` | object[] |  |
+| `id` | string | Listing identifier on Imovirtual. |
+| `url` | string | URL of the listing. |
+| `floor` | integer | Floor number. |
+| `image` | string | Main photo URL. |
+| `price` | integer | Asking price or rent, in euros. |
+| `rooms` | integer | Room count published by the site. |
+| `title` | string | Listing title. |
+| `estate` | string | Property category, such as flat. |
+| `images` | string[] | Photo URLs. |
+| `area_sqm` | integer | Surface in square metres. |
+| `location` | string | Most precise place name published for the property. |
+| `bathrooms` | integer | Number of bathrooms. |
+| `posted_at` | string | Publication date (YYYY-MM-DD). |
+| `reference` | string | Reference given by the advertiser. |
+| `attributes[]` | object[] | Characteristics as name and value pairs. |
 | `attributes[].name` | string |  |
 | `attributes[].value` | string |  |
-| `updated_at` | string |  |
-| `description` | string |  |
-| `seller_name` | string |  |
-| `seller_type` | string |  |
-| `transaction` | string |  |
-| `price_display` | string |  |
-| `price_per_sqm` | number |  |
-| `energy_certificate` | string |  |
+| `updated_at` | string | Last update date (YYYY-MM-DD). |
+| `description` | string | Listing text written by the advertiser. |
+| `seller_name` | string | Advertiser name. |
+| `seller_type` | string | Advertiser type, such as agency or private. |
+| `transaction` | string | sell or rent. |
+| `price_display` | string | Price as formatted text. |
+| `price_per_sqm` | number | Price per square metre, in euros. |
+| `energy_certificate` | string | Energy class. |
 
 ## Imovirtual Search API
 
-List Imovirtual homes from a keyword or a search URL, with price, location, area, and rooms.
+Search Imovirtual, Portugal, by keyword or results URL: homes with price, price per m², area, rooms, location and seller.
 
 `GET | POST https://api.piloterr.com/v2/imovirtual/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -222,7 +222,7 @@ List Imovirtual homes from a keyword or a search URL, with price, location, area
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Keyword or an Imovirtual search URL. |
+| `query` | string | ✅ | Keyword or an Imovirtual results URL. A keyword searches apartments for sale across Portugal. |
 
 ### Python example
 
@@ -311,31 +311,50 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "id": "19386914",
-      "url": "https://www.imovirtual.com/pt/anuncio/apartamento-t2-antas-atrium-piscina-ginasio-porto-ID1jlqa",
-      "floor": 8,
-      "image": "https://ireland.apollo.olxcdn.com/v1/files/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmbiI6ImRtcW1wdmR2Y3J2cDMtQVBUIiwidyI6W3siZm4iOiI2OW5sc…",
-      "price": 428000,
-      "rooms": 3,
-      "title": "Apartamento T2 – Antas Atrium | Piscina, Ginásio | Porto",
+      "id": "19407472",
+      "url": "https://www.imovirtual.com/pt/anuncio/apartamento-t1-em-construcao-no-edificio-julio-matos-paranhos-porto-ID1jqLK",
+      "floor": 0,
+      "image": "https://ireland.apollo.olxcdn.com/v1/files/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmbiI6Ijk2ZGlnZ25zd3oybTMtRUNPU1lTVEVNIiwidyI6W3siZm4iO…",
+      "price": 262500,
+      "rooms": 2,
+      "title": "Apartamento T1 em construção, no Edifício Júlio Matos, Paranhos, Porto",
       "estate": "flat",
-      "area_sqm": 97,
-      "location": "Amial, Paranhos, Porto, Porto",
-      "posted_at": "2026-12-09",
+      "area_sqm": 52,
+      "location": "Areosa - Fernão de Magalhães, Paranhos, Porto, Porto",
+      "posted_at": "2026-12-28",
       "seller_name": "example",
       "seller_type": "business",
       "transaction": "sell",
-      "price_display": "428 000 €",
-      "price_per_sqm": 4412.37,
-      "price_per_sqm_display": "4412,37 €/m²"
+      "price_display": "262 500 €",
+      "price_per_sqm": 5048.08,
+      "price_per_sqm_display": "5048,08 €/m²"
+    },
+    {
+      "id": "19407468",
+      "url": "https://www.imovirtual.com/pt/anuncio/apartamento-t4-em-condominio-fechado-na-boavista-ID1jqLG",
+      "floor": null,
+      "image": "https://ireland.apollo.olxcdn.com/v1/files/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmbiI6IjF2dTEwZXViZDB6bDEtRUNPU1lTVEVNIiwidyI6W3siZm4iO…",
+      "price": 2270000,
+      "rooms": 5,
+      "title": "Apartamento T4 em condominio fechado, na Boavista",
+      "estate": "flat",
+      "area_sqm": 197,
+      "location": "Parque da Cidade - Vilarinha - António Aroso, Aldoar, Foz do Douro e Nevogilde, Porto, Porto",
+      "posted_at": "2026-12-28",
+      "seller_name": "example",
+      "seller_type": "business",
+      "transaction": "sell",
+      "price_display": "2 270 000 €",
+      "price_per_sqm": 11522.84,
+      "price_per_sqm_display": "11 522,84 €/m²"
     }
   ],
   "pagination": {
-    "next": "https://www.imovirtual.com/pt/resultados/comprar/apartamento/todo-o-pais?page=2",
+    "next": "https://www.imovirtual.com/pt/resultados/comprar/apartamento/todo-o-pais?description=porto&page=2",
     "page": 1,
     "per_page": 36,
-    "total_pages": 2166,
-    "total_results": 77970
+    "total_pages": 594,
+    "total_results": 21371
   }
 }
 ```
@@ -344,7 +363,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Listings of the page: id, title, url, price, price_display, price_per_sqm, price_per_sqm_display, location, area_sqm, rooms, floor, estate, transaction, image,  |
 | `results[].id` | string |  |
 | `results[].url` | string |  |
 | `results[].floor` | integer |  |
@@ -362,7 +381,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].price_display` | string |  |
 | `results[].price_per_sqm` | number |  |
 | `results[].price_per_sqm_display` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page, total_results, total_pages and next page URL. |
 | `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -396,7 +415,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Imovirtual plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Imovirtual plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=imovirtual-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -412,7 +431,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/imovirtual/property` **100**, `/v2/imovirtual/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/imovirtual/property` **100**, `/v2/imovirtual/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=imovirtual-scraper) for plans.
 
 ### What data does the Imovirtual API return?
 
@@ -440,31 +459,31 @@ Use Piloterr from your own language with a typed client:
 
 ## Related scrapers
 
+- [Agriaffaires Scraper API](https://github.com/piloterr/agriaffaires-scraper)
+- [AllKeyShop Scraper API](https://github.com/piloterr/allkeyshop-scraper)
+- [Amber Scraper API](https://github.com/piloterr/amberstudent-scraper)
 - [Aqar Scraper API](https://github.com/piloterr/aqar-scraper)
-- [Automobile.tn Scraper API](https://github.com/piloterr/automobiletn-scraper)
-- [Autoplius Scraper API](https://github.com/piloterr/autoplius-scraper)
-- [AutoScout24 Scraper API](https://github.com/piloterr/autoscout24-scraper)
-- [Autotalli Scraper API](https://github.com/piloterr/autotalli-scraper)
-- [Autotrader Scraper API](https://github.com/piloterr/autotrader-scraper)
+- [Arabam Scraper API](https://github.com/piloterr/arabam-scraper)
+- [Artnet Scraper API](https://github.com/piloterr/artnet-scraper)
 - [All Piloterr scrapers on GitHub](https://github.com/piloterr)
 
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=imovirtual-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=imovirtual-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=imovirtual-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=imovirtual-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Imovirtual is a trademark of its respective owner. This repository is not affiliated with or endorsed by Imovirtual. Examples are released under the MIT license.</sub>
